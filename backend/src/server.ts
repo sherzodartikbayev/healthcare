@@ -9,6 +9,7 @@ import errorMiddleware from "./middlewares/error.middleware.js";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import hpp from "hpp";
+import { ensureAdminSeeded } from "./seed.js";
 
 const app = express();
 
@@ -42,6 +43,7 @@ const server = async () => {
   try {
     await db.execute("SELECT 1");
     console.log("Connected to DB!");
+    await ensureAdminSeeded();
     app.listen(PORT, () => console.log(`Server is running on port: ${PORT}`));
   } catch (error) {
     console.error("Database connection failed:", error);
