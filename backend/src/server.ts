@@ -43,6 +43,7 @@ const server = async () => {
   try {
     await db.execute("SELECT 1");
     console.log("Connected to DB!");
+
     await ensureAdminSeeded();
     app.listen(PORT, () => console.log(`Server is running on port: ${PORT}`));
   } catch (error) {
